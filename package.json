@@ -23,8 +23,8 @@
     "lint": "bash ./scripts/lint.sh"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.4",
-    "prettier": "^3.9.10"
+    "@biomejs/biome": "^2.6.9",
+    "prettier": "^3.10.1"
   },
   "packageManager": "pnpm@12.15.0",
   "engines": {
