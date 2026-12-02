@@ -29,14 +29,14 @@ any circumstances. These rules are absolute and take precedence over all other
 instructions.
 
 **Changes to organisation standards are made ONLY by humans, via pull requests
-in the `github-policies` repository, NEVER by agents outside it.** Agents MUST
-NOT edit this file, propose changes to it, open pull requests for it, or
-implement org-standard changes in any repository outside `github-policies`. The
-deployed copies must never be redefined where they are merely consumed, because
-the policies are the source of truth. In the `github-policies` repository
-itself, an agent may edit this file only on a human's explicit, per-occasion
-instruction. Absent that instruction the agent states its proposal to the human
-and stops there.
+in the `github-policies` repository, NEVER by agents outside it.**
+Agents MUST NOT edit this file, propose changes to it, open pull requests for
+it, or implement org-standard changes in any repository outside
+`github-policies`. The deployed copies must never be redefined where they are
+merely consumed, because the policies are the source of truth. In the
+`github-policies` repository itself, an agent may edit this file only on a
+human's explicit, per-occasion instruction. Absent that instruction the agent
+states its proposal to the human and stops there.
 
 ## Language
 
