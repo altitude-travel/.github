@@ -34,7 +34,7 @@ they pass CI checks and do not introduce any breaking changes.
 For **critical** security issues, please tag:
 
 - **James Robb** [iOS] ([@jamesrweb](https://github.com/jamesrweb))
-- **Oltion Zefi** [Web] ([@oltionzefi](https://github.com/oltionzefi))
+- **Jean** [Web] ([@jean-altitude](https://github.com/jean-altitude))
 
 ## Disclosure Policy
 

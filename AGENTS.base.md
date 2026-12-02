@@ -314,18 +314,18 @@ devDependency) in follow-up commits on the normalisation branch.
 
 - **Package manager:** pnpm (Do not use `corepack` for this)
 - **Prefer:** `pnpm exec` over `pnpm dlx`
-- **Node.js engine:** `>=26.10.0` in `package.json` `engines` field
-- **Package manager version:** `pnpm@12.16.1` (exact pin) in `package.json`
+- **Node.js engine:** `>=26.0.0` in `package.json` `engines` field
+- **Package manager version:** `pnpm@12.25.1` (exact pin) in `package.json`
   `packageManager` field. The organisation pins pnpm exactly. Bump all
   repositories deliberately, together.
 - **Engine enforcement:** `pnpm-workspace.yaml` carries `engineStrict`, and
   `package.json` declares `devEngines` with both keys failing hard
-  (`onFail: "error"`): `packageManager` (name `pnpm`, version `>=12.8.1` range
-  check) and `runtime` (name `node`, version `>=26.10.0`). Installs fail on
-  toolchain mismatch.
+  (`onFail: "error"`): `packageManager` (array of accepted managers, pnpm first
+  with version `>=12.0.0` range check, npm fallback `>=11.0.0`) and `runtime`
+  (name `node`, version `>=26.0.0`). Installs fail on toolchain mismatch.
 - **Known limitation:** Dependabot's npm/pnpm updater image runs Node 24, so its
   installs trip the gates, and repositories covered by Dependabot temporarily
-  set `engineStrict: false` and both `onFail` values to `"warn"` (visible
+  set `engineStrict: false` and all `onFail` values to `"warn"` (visible
   warnings, enforcement retained for humans). Flip back to `engineStrict: true`
   and `onFail: "error"` once Dependabot's updater ships Node 26 (its own future
   topic). The repositories record this rationale in a comment above the
@@ -334,23 +334,23 @@ devDependency) in follow-up commits on the normalisation branch.
   `autoInstallPeers: true`, `dedupePeerDependents: true`,
   `strictPeerDependencies: true`, and `minimumReleaseAgeStrict: true`.
 - **Manifest and workspace standard:** every repository with a `package.json`
-  follows the canonical shapes below, with `packageManager: pnpm@12.16.1`
-  (exact), `engines: { node: ">=26.10.0" }`, and `devEngines` with
-  `packageManager` (`pnpm`, `>=12.8.1`) and `runtime` (`node`, `>=26.10.0`),
-  both with `onFail` per the Engine enforcement bullet. Every
-  `pnpm-workspace.yaml` follows the ordering shown in the workspace template:
-  `engineStrict` first, then the supply-chain keys, then a blank line, then
-  `overrides`, then `allowBuilds`, `packages`, and `catalog` where applicable,
-  with any keys not shown in the template (current or future) last. Every
-  `overrides` pin carries a rationale comment explaining why the pin exists and
-  which ranges it satisfies.
+  follows the canonical shapes below, with `packageManager: pnpm@12.25.1`
+  (exact), `engines: { node: ">=26.0.0" }`, and `devEngines` with
+  `packageManager` (array: `pnpm` `>=12.0.0` plus the `npm` `>=11.0.0` fallback)
+  and `runtime` (`node`, `>=26.0.0`), all with `onFail` per the Engine
+  enforcement bullet. Every `pnpm-workspace.yaml` follows the ordering shown in
+  the workspace template: `engineStrict` first, then the supply-chain keys, then
+  a blank line, then `overrides`, then `allowBuilds`, `packages`, and `catalog`
+  where applicable, with any keys not shown in the template (current or future)
+  last. Every `overrides` pin carries a rationale comment explaining why the pin
+  exists and which ranges it satisfies.
 
   **Canonical `package.json` shape:**
 
   The block is strict JSON so it can be adopted verbatim. Any manifest
   conforming to it parses under strict `JSON.parse`. The block shows the
-  temporary Dependabot-warn state: both `devEngines` `onFail` values here flip
-  to `"error"` alongside `engineStrict: true` in `pnpm-workspace.yaml` once
+  temporary Dependabot-warn state: all `devEngines` `onFail` values here flip to
+  `"error"` alongside `engineStrict: true` in `pnpm-workspace.yaml` once
   Dependabot's updater ships Node 26, per the Known limitation bullet.
 
   ```json
@@ -376,17 +376,24 @@ devDependency) in follow-up commits on the normalisation branch.
       "build": "<only where the repository is buildable>",
       "test": "<only where tests exist>"
     },
-    "packageManager": "pnpm@12.16.1",
-    "engines": { "node": ">=26.10.0" },
+    "packageManager": "pnpm@12.25.1",
+    "engines": { "node": ">=26.0.0" },
     "devEngines": {
-      "packageManager": {
-        "name": "pnpm",
-        "version": ">=12.8.1",
-        "onFail": "warn"
-      },
+      "packageManager": [
+        {
+          "name": "pnpm",
+          "version": ">=12.0.0",
+          "onFail": "warn"
+        },
+        {
+          "name": "npm",
+          "version": ">=11.0.0",
+          "onFail": "warn"
+        }
+      ],
       "runtime": {
         "name": "node",
-        "version": ">=26.10.0",
+        "version": ">=26.0.0",
         "onFail": "warn"
       }
     }
@@ -413,7 +420,7 @@ devDependency) in follow-up commits on the normalisation branch.
   **Canonical `pnpm-workspace.yaml` shape:**
 
   The comment inside the block records the temporary Dependabot-warn state:
-  `engineStrict` here and both `devEngines` `onFail` values in `package.json`
+  `engineStrict` here and all `devEngines` `onFail` values in `package.json`
   flip back together once Dependabot's updater ships Node 26, per the Known
   limitation bullet.
 
@@ -456,9 +463,9 @@ devDependency) in follow-up commits on the normalisation branch.
   (`packageManager`, `engines`, `devEngines`) last.
 - **README prerequisites wording:** Repositories with a `package.json` document
   their toolchain prerequisites in the README using exactly this wording:
-  - [Node.js](https://nodejs.org/) **>= 26.10.0**, declared in `package.json`
+  - [Node.js](https://nodejs.org/) **>= 26.0.0**, declared in `package.json`
     `engines` (mirrored in `devEngines`)
-  - [pnpm](https://pnpm.io) **12.16.1** (see `packageManager` in `package.json`)
+  - [pnpm](https://pnpm.io) **12.25.1** (see `packageManager` in `package.json`)
 
 ## Formatting and Linting
 
