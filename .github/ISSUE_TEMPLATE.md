@@ -1,7 +1,8 @@
 <!--
+  Centrally managed file:
   This file is centrally managed by the altitude-travel/github-policies
   repository and will be overwritten on every policy sync. Do not edit it
-  here — propose changes in github-policies instead.
+  here. Propose changes in github-policies instead.
 -->
 
 ## Issue Type

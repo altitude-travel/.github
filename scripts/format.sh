@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 
+# Centrally managed file:
 # This file is centrally managed by the altitude-travel/github-policies
 # repository and will be overwritten on every policy sync. Do not edit it
-# here — propose changes in github-policies instead.
+# here. Propose changes in github-policies instead.
 
 # @name format
 # @brief Formats the whole codebase with Prettier, Biome, ecosystem formatters, and shfmt.
@@ -66,8 +67,8 @@ function format_with_biome {
   fi
 }
 
-# Formats Swift sources when this repository has a Package.swift; no-op
-# otherwise.
+# Formats Swift sources when this repository has a Package.swift.
+# No-op otherwise.
 #
 # @stdout The [INFO] progress line when it runs.
 # @stderr The installer hint when swiftformat is missing.
@@ -88,7 +89,7 @@ function format_swift {
   swiftformat .
 }
 
-# Formats Terraform files when *.tf files exist; no-op otherwise.
+# Formats Terraform files when *.tf files exist. No-op otherwise.
 #
 # @stdout The [INFO] progress line when it runs.
 # @stderr The missing-tool error.
@@ -96,7 +97,7 @@ function format_swift {
 # @exitcode 0 When skipped or complete.
 # @exitcode 1 When terraform is missing.
 function format_terraform {
-  if ! find "$ROOT_DIRECTORY" -name "*.tf" -print -quit | grep -q .; then
+  if ! grep -q . < <(find "$ROOT_DIRECTORY" -name "*.tf" -print -quit); then
     return 0
   fi
 
@@ -161,7 +162,7 @@ function validate_format_toolchain {
     exit 1
   fi
 
-  if find "$ROOT_DIRECTORY" -name "*.tf" -print -quit | grep -q . && ! command_exists terraform; then
+  if grep -q . < <(find "$ROOT_DIRECTORY" -name "*.tf" -print -quit) && ! command_exists terraform; then
     print_error "terraform is not installed."
     exit 1
   fi

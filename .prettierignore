@@ -1,6 +1,7 @@
+# Centrally managed file:
 # This file is centrally managed by the altitude-travel/github-policies
 # repository and will be overwritten on every policy sync. Do not edit it
-# here — propose changes in github-policies instead.
+# here. Propose changes in github-policies instead.
 
 # pnpm's lockfile is machine-generated and Dependabot rewrites it in its own
 # style, so no formatter may touch it: Prettier ignores it here, and the
@@ -8,12 +9,12 @@
 # via an override.
 pnpm-lock.yaml
 
-# Every file type Biome covers is Biome's to format; Prettier handles only
+# Every file type Biome covers is Biome's to format. Prettier handles only
 # what this file leaves it. Keep this list in sync with the file types Biome
 # supports so the two formatters never disagree on a file. Component
-# single-file formats (.vue/.svelte/.astro) belong to Biome — it parses their
+# single-file formats (.vue/.svelte/.astro) belong to Biome. It parses their
 # embedded scripts while Prettier parses the whole file, so the two would
-# fight over every component. MDX stays with Prettier — Biome does not
+# fight over every component. MDX stays with Prettier because Biome does not
 # support it.
 *.js
 *.cjs

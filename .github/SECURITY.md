@@ -1,7 +1,8 @@
 <!--
+  Centrally managed file:
   This file is centrally managed by the altitude-travel/github-policies
   repository and will be overwritten on every policy sync. Do not edit it
-  here — propose changes in github-policies instead.
+  here. Propose changes in github-policies instead.
 -->
 
 # Security Policy
@@ -40,9 +41,9 @@ For **critical** security issues, please tag:
 
 When we receive a security bug report, we will:
 
-1. Confirm the vulnerability and determine its impact
-2. Develop a fix and release it according to severity
-3. Publish a security advisory if necessary
+1. Confirm the vulnerability and determine its impact.
+2. Develop a fix and release it according to severity.
+3. Publish a security advisory if necessary.
 
 We appreciate your help in keeping
 [@altitude-travel](https://github.com/altitude-travel) secure!

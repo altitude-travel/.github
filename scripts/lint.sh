@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 
+# Centrally managed file:
 # This file is centrally managed by the altitude-travel/github-policies
 # repository and will be overwritten on every policy sync. Do not edit it
-# here — propose changes in github-policies instead.
+# here. Propose changes in github-policies instead.
 
 # @name lint
 # @brief Checks the whole codebase with Prettier, Biome, ecosystem linters, shfmt, and ShellCheck.
@@ -38,8 +39,8 @@ function print_usage {
   printf "  -h, --help    Show this help message and exit\n"
 }
 
-# Checks Swift sources with SwiftFormat --lint and, on macOS, SwiftLint;
-# no-op when this repository has no Package.swift.
+# Checks Swift sources with SwiftFormat --lint and, on macOS, SwiftLint.
+# No-op when this repository has no Package.swift.
 #
 # @stdout The [INFO] progress lines and a skip notice off macOS.
 # @stderr The installer hint when swiftformat is missing.
@@ -80,8 +81,8 @@ function lint_swift {
   fi
 }
 
-# Checks Terraform formatting and validates the configuration; no-op when no
-# *.tf files exist.
+# Checks Terraform formatting and validates the configuration.
+# No-op when no *.tf files exist.
 #
 # @stdout The [INFO] progress lines.
 # @stderr The missing-tool error or the failing check.
@@ -89,7 +90,7 @@ function lint_swift {
 # @exitcode 0 When skipped or valid.
 # @exitcode 1 When terraform is missing or validation fails.
 function lint_terraform {
-  if ! find "$ROOT_DIRECTORY" -name "*.tf" -print -quit | grep -q .; then
+  if ! grep -q . < <(find "$ROOT_DIRECTORY" -name "*.tf" -print -quit); then
     return 0
   fi
 
@@ -165,7 +166,7 @@ function lint_with_prettier {
   fi
 }
 
-# Runs Biome's formatter and linter; the GitHub reporter activates under CI.
+# Runs Biome's formatter and linter. The GitHub reporter activates under CI.
 #
 # @stdout The [INFO] progress line and Biome's findings.
 # @stderr The failure line when the check fails.
@@ -213,7 +214,7 @@ function validate_lint_toolchain {
     exit 1
   fi
 
-  if find "$ROOT_DIRECTORY" -name "*.tf" -print -quit | grep -q . && ! command_exists terraform; then
+  if grep -q . < <(find "$ROOT_DIRECTORY" -name "*.tf" -print -quit) && ! command_exists terraform; then
     print_error "terraform is not installed."
     exit 1
   fi
