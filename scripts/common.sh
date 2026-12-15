@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 
+# Centrally managed file:
 # This file is centrally managed by the altitude-travel/github-policies
 # repository and will be overwritten on every policy sync. Do not edit it
-# here — propose changes in github-policies instead.
+# here. Propose changes in github-policies instead.
 
 # @name common
 # @brief Helpers shared by the organisation's format and lint scripts.
@@ -101,13 +102,13 @@ function shopt_state_toggle {
 
 # @description Lists every .sh file below the given base directory that git
 # does not ignore. Untracked but not-ignored files are included so files can
-# be formatted before their first commit; ignored locations (node_modules, dist,
+# be formatted before their first commit. Ignored locations (node_modules, dist,
 # vendor) are excluded. When the ignore check itself cannot answer (paths
 # inside submodules, beyond symlinks, or outside a repository) the file is
-# not ours to format: it is dropped with an [ERROR] line rather than
+# not ours to format. It is dropped with an [ERROR] line rather than
 # silently included. Globstar and nullglob are enabled only for the walk
 # and restored to the caller's state afterwards. A bash lacking the walk's
-# options never returns: the failing toggle aborts the shell outright, and
+# options never returns. The failing toggle aborts the shell outright, and
 # callers drain this function through process substitution, which no exit
 # status could cross anyway.
 #
