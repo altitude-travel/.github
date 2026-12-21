@@ -6,7 +6,7 @@ metadata:
   dotagents/id: documentation
   dotagents/kind: skill
   dotagents/source: local
-  dotagents/updatedAt: 1797302714
+  dotagents/updatedAt: 1797754220
 ---
 
 <!--
@@ -55,25 +55,23 @@ this order:
    match, followed by the gate sentence naming the actual gate commands.
 5. `## Standards`: one precedence paragraph, worded identically in every
    repository. The canonical sentence is a plain paragraph in each repo's
-   `AGENTS.md`. When a skill or note quotes it, it is rendered in a blockquote
-   as quotation markup:
-
-   > The rules in this file and in `.agents/` are authoritative. Change them
-   > deliberately, in those files.
-
-   In an organisation with a deployed org-level manifest, exactly one further
-   sentence may follow, identically in every org repository, naming the manifest
-   file and stating that deployed files change only via pull requests in the
-   policies repository.
+   `AGENTS.md`. The exact wording lives in the `doc-canonical-sections` note;
+   quote it from there in blockquote form rather than restating it.
 6. `## Tooling`: plain sentences naming the repository's main tooling in
    backticks, with no versions. Never enumerate every tool, so consuming agents
    do not read the list as an allowlist. Ecosystem-specific tools are owned by
    the relevant skills and scripts.
 7. `## Conventions`: repo-unique rules that a domain expert would not assume.
 8. `## CI/CD and releases`: triggers, what CD does, one-line Dependabot.
-9. `## Guardrails`: repo-specific hard rules only.
-10. `## Pointers`: `.agents/agents.md`, `.agents/knowledge/repo-overview/`,
-    further knowledge notes, and `README.md` when it exists.
+9. `## Guardrails`: repo-specific hard rules only, plus the standing gate rule
+   (plan first, explicit approval, then the `format` and `lint` gates).
+10. `## References`: two `###` subsections, `Organisation level` then
+    `Repository level`, so each entry's authority is visible at a glance. The
+    entries listed under `Organisation level` are the always-loaded ones (the
+    org skills and `.agents/agents.md`), and the IDs a skill or note cites in
+    its own trailing `## References` section are the entries relevant to that
+    file. Agents read and follow every relevant entry; they are never optional
+    background.
 11. `## Open topics`: always present. `- None.` when empty.
 
 ### 3. README structure
@@ -89,14 +87,23 @@ exactly these nine sections, always present, in this order:
 5. `## Repository layout`: a fenced tree of the tracked top-level entries with
    column-aligned `#` comments.
 6. `## Development`: a table of every script in `package.json`, a sentence
-   describing the usual flow, the gate sentence, and a pointer that CI runs
-   these automatically.
-7. `## Contributing`: how to contribute, or an explicit line that the repository
-   is personal and not taking contributions.
-8. `## Documentation`: links to deeper docs, plus a pointer that `AGENTS.md` and
-   `.agents/` are the agent-facing docs.
-9. `## Licence`: the licence terms in one sentence plus a link to the LICENSE
-   file.
+   describing the usual flow, and the canonical gate sentence. In a repository
+   with a CI workflow that runs the gates, the sentence carries the CI pointer;
+   in a repository without one, it uses the no-CI variant. Both variants are
+   quoted in the `doc-canonical-sections` note.
+7. `## Contributing`: one canonical sentence per repository class, not a
+   per-repo essay.
+8. `## Documentation`: the canonical pointer sentence first, verbatim, then any
+   repo-specific documentation entries. Never an enumeration of notes or
+   external tools as the whole section. The exact wording lives in the
+   `doc-canonical-sections` note; quote it from there rather than restating it.
+9. `## Licence`: one canonical sentence plus a link to the LICENSE file,
+   identical across the organisation's repositories. The exact wording lives in
+   the `doc-canonical-sections` note.
+
+Where a canonical sentence or paragraph allows repo-specific additions, the
+canonical wording comes first, verbatim, as its own paragraph. Repo-specific
+content follows as a new paragraph, never inline in the same paragraph.
 
 The README never restates facts that live in machine-readable files. Versions,
 dependency lists, CI triggers, action versions, and lockfile rules live in
@@ -117,8 +124,12 @@ point at deployed files, but deployed files must never point at repo-local ones.
 The organisation-level `.agents/` layer deployed by `github-policies` is the
 cross-repo rules layer for this organisation.
 
-Every skill and note ends with a `## References` section. Sibling skills and
-knowledge notes are listed in bulleted form exactly as a bullet reading
+Every skill and note ends with a `## References` section, rendered as `- N / A.`
+when nothing applies. Each topic lives in exactly one file; other files point at
+it from their `## References` rather than restating it. Knowledge notes state
+their purpose in prose, never by listing file paths, and never pin versions,
+regexes, or machine-specific behaviour in prose. Sibling skills and knowledge
+notes are listed in bulleted form exactly as a bullet reading
 `- `id`: one-line reason.` (a colon after the backticked ID, no parentheses).
 External links use `- [name](url)`. Each `## When to Use` section carries a
 lead-in line `Use this skill when:` followed by a bulleted list of the
@@ -127,8 +138,10 @@ bullet reading `- Always: <reason>.` so the skill self-declares and stays
 aligned with the always-loaded preload lists in `AGENTS.base.md`. When a skill
 is added to or removed from a preload list, its `## When to Use` is amended in
 the same change. Frontmatter values never contain backticks, because renderers
-show them as literal tick characters there. Each bullet states one point. A
-self-sufficient second sentence becomes its own bullet or sub-bullet.
+show them as literal tick characters there, and never unquoted colons, because
+frontmatter is parsed as `key: value` pairs, not full YAML. Each bullet states
+one point. A self-sufficient second sentence becomes its own bullet or
+sub-bullet.
 
 Skill files follow both the Agent Skills standard (agentskills.io) and the
 DotAgents protocol: the entry file is exactly `SKILL.md`, the top-level
@@ -152,5 +165,7 @@ does break a gate or pipeline, are owned by `fix-as-you-go`.
 - `managed-files`: which files are centrally managed.
 - `ci-cd`: the CI pointer wording in Development sections.
 - `fix-as-you-go`: docs never lag and the Open topics boundary.
+- `doc-canonical-sections`: which sections are canonical, with their exact
+  wording.
 - [The .agents Protocol](https://dotagents.app/concepts/dot-agents-protocol/)
 - [Agent Skills specification](https://agentskills.io/specification)
