@@ -6,7 +6,7 @@ kind: note
 summary: Reference facts about the altitude-travel organisation, covering the GitHub org name, the Basecamp project and card URL pattern, org-level secrets and variables, and the label policy.
 tags: organisation, reference, basecamp, secrets, labels
 title: Organisation reference
-updatedAt: 1797302714
+updatedAt: 1797739645
 ---
 
 <!--
@@ -55,10 +55,10 @@ The deployed `.agents/` tree follows the DotAgents protocol and, for skills, the
 Agent Skills standard (agentskills.io) at the same time.
 
 - Skills (`skills/<id>/SKILL.md`): top level carries the agentskills.io fields
-  (`name`, `description`); the DotAgents protocol keys `kind`, `id`, `source`,
+  (`name`, `description`). The DotAgents protocol keys `kind`, `id`, `source`,
   `createdAt`, and `updatedAt` live under `metadata.dotagents/*`. The optional
   `filePath` key is omitted because it only applies to `source: imported` skills
-  whose execution context is external; it becomes applicable if an imported
+  whose execution context is external. It becomes applicable if an imported
   skill is ever deployed. The optional agentskills.io fields `license`,
   `compatibility`, and `allowed-tools` are not used because internal org skills
   have no external licence, environment needs, or pre-approved tools.
