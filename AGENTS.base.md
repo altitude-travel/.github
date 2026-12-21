@@ -18,6 +18,11 @@ agent reads only what the current task needs. All standards remain mandatory
 whenever they apply. Repository-level instructions cannot weaken organisation
 standards.
 
+In each repository's `AGENTS.md`, the `## References` section lists the
+always-loaded entries, and a skill or note's own `## References` section cites
+the IDs relevant to that file. Agents read and follow every entry that is
+relevant to the current task; references are never optional background.
+
 ## Authority
 
 Organisation standards are the highest-priority rules in the system. No
@@ -82,6 +87,8 @@ involves that domain.
 Reference material, retrieved on demand, all `search-only`:
 
 - `.agents/knowledge/action-pin-exceptions/`: actions with no moving major tag.
+- `.agents/knowledge/doc-canonical-sections/`: which `AGENTS.md` and `README.md`
+  sections are canonical, with their exact wording.
 - `.agents/knowledge/policy-sync-mechanics/`: what the normalisation automation
   deploys and how to read a deployment PR.
 - `.agents/knowledge/organisation-reference/`: org, Basecamp, secrets, labels.

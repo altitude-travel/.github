@@ -6,7 +6,7 @@ metadata:
   dotagents/id: package-management
   dotagents/kind: skill
   dotagents/source: local
-  dotagents/updatedAt: 1797302714
+  dotagents/updatedAt: 1797750620
 ---
 
 <!--
@@ -32,6 +32,9 @@ Use this skill when:
 - Use `pnpm` as the package manager.
   - Do not use `corepack` for this.
 - Prefer `pnpm exec` over `pnpm dlx`.
+- In documentation and READMEs, write `pnpm` script invocations in the short
+  form `pnpm <script>`. The long form `pnpm run <script>` is reserved for CI
+  workflow YAML (with `--if-present`), not for prose or code examples.
 - `package.json` is the single source of truth for the `Node.js` version (the
   `engines` field) and the `pnpm` version (the `packageManager` field).
   - Do not add `.nvmrc`, `.node-version`, or a `.npmrc` with engine settings.
