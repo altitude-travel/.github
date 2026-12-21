@@ -57,10 +57,13 @@ and `shfmt` with `ShellCheck` for shell scripts.
 
 ## Conventions
 
-The organisation-wide default files under `.github/` are public-facing. Never
-add repository names, internal architecture, stack specifics, or other
-implementation details to them. Content here must match the voice already
-established in the profile README, use British English, and stay concise.
+The organisation-wide default files under `.github/` and the public profile at
+`profile/README.md` are public-facing. Never add repository names, internal
+architecture, stack specifics, or other implementation details to them, and
+reference only what is already publicly known via
+[altitude.chat](https://altitude.chat). Content here must match the voice
+already established in the profile README, use British English, and stay
+concise.
 
 Changes to organisation standards are made only by humans, via pull requests in
 the `github-policies` repository.
