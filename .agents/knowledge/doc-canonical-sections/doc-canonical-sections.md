@@ -6,7 +6,7 @@ kind: note
 summary: Which AGENTS.md and README.md sections are canonical across org repos, with the exact canonical wording each must carry.
 tags: documentation, canonical, agents, readme
 title: Canonical doc sections
-updatedAt: 1797754220
+updatedAt: 1797868083
 ---
 
 <!--
@@ -18,8 +18,8 @@ updatedAt: 1797754220
 
 # Canonical doc sections
 
-Some sections of `AGENTS.md` and `README.md` are canonical: the wording below is
-the single source of truth and appears verbatim in every organisation
+Some sections of `AGENTS.md` and `README.md` are canonical. The wording below is
+the single source of truth and is the target state for every organisation
 repository. Everything else is repo-specific and substantiated against the repo
 at write time. This note quotes the canonical wording so nobody has to
 interpret. The shape rules for the non-canonical sections (Layout, Commands,
@@ -101,14 +101,21 @@ content follows as a new paragraph, never inline in the same paragraph.
 
   > Run `pnpm format` to auto-fix formatting, then `pnpm lint`. Every change
   > must pass the gates named in the `quality-gates` skill before it is
-  > complete. The gates run locally; this repository has no CI workflow that
-  > runs them.
+  > complete. The gates run locally because this repository has no CI workflow
+  > that runs them.
 
-- `## Contributing`: the canonical private-repo sentence, exactly:
+- `## Contributing`: the canonical sentence for the repository's visibility,
+  exactly. Private repositories:
 
   > This is a private `altitude-travel` organisation repository. Changes are
   > made through pull requests against `main`, following the repository pull
   > request template and linking the related Basecamp card.
+
+  The one public repository (the organisation `.github` defaults repository):
+
+  > This is a public `altitude-travel` organisation repository. Changes are made
+  > through pull requests against `main`, following the repository pull request
+  > template and linking the related Basecamp card.
 
 - `## Documentation`: the canonical pointer sentence first, verbatim, then any
   repo-specific documentation entries may follow:
@@ -116,7 +123,9 @@ content follows as a new paragraph, never inline in the same paragraph.
   > Agent-facing docs live in `AGENTS.md` and the `.agents/` tree, with the
   > organisation-level standards in `AGENTS.base.md`.
 
-- `## Licence`: the canonical sentence, exactly:
+- `## Licence`: the canonical sentence, exactly. Every organisation repository
+  carries it, including the public one, because the LICENSE terms are
+  proprietary even where the code is visible:
 
   > This repository is proprietary to the `altitude-travel` organisation. See
   > [LICENSE](LICENSE) for the full terms.

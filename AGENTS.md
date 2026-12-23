@@ -98,4 +98,16 @@ org-wide and runs monthly. There is no release process.
 
 ## Open topics
 
-- None.
+These are documented so agents do not mistake them for regressions introduced by
+their own changes. Fixing any of them is a separate task, not a drive-by change.
+Both belong to `github-policies`, which deploys the files they concern.
+
+- The reference-bullet example in `.agents/skills/documentation/SKILL.md` is
+  fenced in single backticks, so the inner ticks end the code span early and the
+  example renders broken. The `language` skill carries the working
+  double-backtick form.
+- No deployed file exempts this organisation-profile-only repository from the
+  README schema, so the public-repository `## Contributing` and `## Licence`
+  sentences in the `doc-canonical-sections` note have no carrier file here, and
+  agents could read the schema as licence to reshape `profile/README.md` into a
+  nine-section README.

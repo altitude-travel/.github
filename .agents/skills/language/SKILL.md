@@ -6,7 +6,7 @@ metadata:
   dotagents/id: language
   dotagents/kind: skill
   dotagents/source: local
-  dotagents/updatedAt: 1797739645
+  dotagents/updatedAt: 1797863578
 ---
 
 <!--
@@ -47,10 +47,14 @@ Every prose or comment line ends with a full stop and starts with a capital
 letter. This covers list items, numbered points, tree `#` comments inside layout
 fences, comments inside fenced code examples, docblock tag values such as
 `@brief ...`, and frontmatter prose values such as `description` and `summary`.
-Lines of executable code, machine-readable structure (for example JSON or YAML
-keys, symlinks, or table cell syntax), URLs, and bare path tokens are not prose
-and take no full stop. Frontmatter values are parsed as `key: value` pairs, not
-full YAML, so they must not contain unquoted colons.
+A line that opens with a backticked code token, or whose first token after a
+list marker is backticked (for example a reference bullet of the form
+``- `id`: one-line reason.``), is not subject to the capital-letter rule,
+because the token is an identifier rather than a word. Lines of executable code,
+machine-readable structure (for example JSON or YAML keys, symlinks, or table
+cell syntax), URLs, and bare path tokens are not prose and take no full stop.
+Frontmatter values are parsed as `key: value` pairs, not full YAML, so they must
+not contain unquoted colons.
 
 No em dashes, en dashes, or hyphens used as dashes appear in prose. Use a full
 stop, a comma, or parentheses instead. A semicolon never joins two independent

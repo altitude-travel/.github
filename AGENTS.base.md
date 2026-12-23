@@ -19,9 +19,10 @@ whenever they apply. Repository-level instructions cannot weaken organisation
 standards.
 
 In each repository's `AGENTS.md`, the `## References` section lists the
-always-loaded entries, and a skill or note's own `## References` section cites
-the IDs relevant to that file. Agents read and follow every entry that is
-relevant to the current task; references are never optional background.
+organisation-level entries under `### Organisation level`, as fixed by the
+`doc-canonical-sections` note. A skill or note's own `## References` section
+cites the IDs relevant to that file. Agents read and follow every entry that is
+relevant to the current task. References are never optional background.
 
 ## Authority
 
